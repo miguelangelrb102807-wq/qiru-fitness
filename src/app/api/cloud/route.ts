@@ -1,9 +1,17 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
+function cleanEnv(val: string | undefined, keyName: string) {
+  let v = (val || "").trim().replace(/^["']|["']$/g, "");
+  if (v.toUpperCase().startsWith(keyName.toUpperCase() + "=")) {
+    v = v.slice(keyName.length + 1).trim().replace(/^["']|["']$/g, "");
+  }
+  return v;
+}
+
 function getSupabaseServer() {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SECRET_KEY;
+  const url = cleanEnv(process.env.SUPABASE_URL, "SUPABASE_URL");
+  const key = cleanEnv(process.env.SUPABASE_SECRET_KEY, "SUPABASE_SECRET_KEY");
   if (!url || !key) return null;
   return createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -37,8 +45,13 @@ export async function GET() {
       updated_at: data.updated_at,
     });
   } catch (err) {
+    const rawUrl = (process.env.SUPABASE_URL || "").trim();
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Error leyendo Supabase" },
+      {
+        error: err instanceof Error ? err.message : "Error leyendo Supabase",
+        debugUrlStart: rawUrl.slice(0, 22),
+        debugUrlLength: rawUrl.length,
+      },
       { status: 500 }
     );
   }
@@ -49,7 +62,7 @@ export async function POST(req: Request) {
     const supabase = getSupabaseServer();
     if (!supabase) {
       return NextResponse.json(
-        { error: "Faltan SUPABASE_URL o SUPABASE_SECRET_KEY en .env.local" },
+        { error: "Faltan SUPABASE_URL o SUPABASE_SECRET_KEY en variables." },
         { status: 500 }
       );
     }
