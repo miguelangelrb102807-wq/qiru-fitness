@@ -1,5 +1,7 @@
 "use client";
 
+export const dynamic = "force-dynamic";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -86,108 +88,4 @@ export default function EjercicioDetallePage() {
               </div>
 
               {/* Selector de Video Corto / Largo */}
-              <div className="bg-[#131317] border border-[#272730] rounded-2xl p-3.5 space-y-3">
-                <div className="flex bg-[#09090B] p-1 rounded-xl border border-[#272730]">
-                  <button
-                    onClick={() => setVideoMode("corto")}
-                    className={`flex-1 py-2 text-xs font-bold rounded-lg transition cursor-pointer ${
-                      videoMode === "corto"
-                        ? "bg-[#D4AF37] text-black"
-                        : "text-zinc-400 hover:text-white"
-                    }`}
-                  >
-                    Clip Corto (10-15s)
-                  </button>
-                  <button
-                    onClick={() => setVideoMode("largo")}
-                    className={`flex-1 py-2 text-xs font-bold rounded-lg transition cursor-pointer ${
-                      videoMode === "largo"
-                        ? "bg-[#D4AF37] text-black"
-                        : "text-zinc-400 hover:text-white"
-                    }`}
-                  >
-                    Video Explicativo Largo
-                  </button>
-                </div>
-
-                <div className="aspect-video rounded-xl bg-black border border-[#272730] overflow-hidden flex flex-col items-center justify-center p-4 text-center">
-                  {ytEmbed ? (
-                    <iframe
-                      src={ytEmbed}
-                      title={ex.name}
-                      className="w-full h-full rounded-lg"
-                      allowFullScreen
-                    />
-                  ) : activeUrl ? (
-                    <video
-                      src={activeUrl}
-                      controls
-                      loop={videoMode === "corto"}
-                      autoPlay
-                      playsInline
-                      className="w-full h-full object-cover rounded-lg"
-                    />
-                  ) : (
-                    <>
-                      <div className="w-12 h-12 rounded-full gold-gradient text-black flex items-center justify-center mb-2 shadow-lg">
-                        <Play className="w-5 h-5" />
-                      </div>
-                      <p className="text-xs font-semibold text-[#F3D06B]">
-                        {videoMode === "corto"
-                          ? "Clip corto en bucle (10-15 seg)"
-                          : "Video largo de técnica completa"}
-                      </p>
-                      <p className="text-[10px] text-zinc-500 mt-1">
-                        Pega el enlace de este video desde Coach Studio → Biblioteca
-                      </p>
-                    </>
-                  )}
-                </div>
-              </div>
-
-              {/* Claves Técnicas y Errores */}
-              <div className="space-y-2.5">
-                <div className="bg-[#131317] border border-[#272730] rounded-2xl p-4 space-y-1.5">
-                  <h2 className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4" /> Claves de Ejecución
-                  </h2>
-                  <p className="text-xs text-zinc-300 leading-relaxed">{ex.cues}</p>
-                </div>
-
-                <div className="bg-[#131317] border border-red-500/20 rounded-2xl p-4 space-y-1.5">
-                  <h2 className="text-xs font-bold text-red-400 uppercase tracking-wider flex items-center gap-1.5">
-                    <AlertTriangle className="w-4 h-4" /> Errores Comunes a Evitar
-                  </h2>
-                  <p className="text-xs text-zinc-300 leading-relaxed">{ex.errors}</p>
-                </div>
-              </div>
-
-              {/* Alternativas Equivalentes */}
-              {alternatives.length > 0 && (
-                <div className="space-y-2 pt-1">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                    <ArrowLeftRight className="w-3.5 h-3.5 text-[#D4AF37]" /> Alternativas en otros espacios
-                  </h2>
-                  <div className="space-y-2">
-                    {alternatives.map((alt) => (
-                      <Link
-                        key={alt.id}
-                        href={`/biblioteca/${alt.id}`}
-                        className="block bg-[#131317] border border-[#272730] hover:border-[#D4AF37] rounded-xl p-3 transition"
-                      >
-                        <div className="text-xs font-bold text-white">{alt.name}</div>
-                        <div className="text-[10px] text-zinc-400 mt-0.5">
-                          <span className="text-[#D4AF37]">{alt.environment}</span> · {alt.materials}
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </>
-          )}
-        </main>
-      </div>
-    </div>
-  );
-}
+              <div className="bg-[#1313
